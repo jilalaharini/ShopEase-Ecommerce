@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders - ShopEase</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f3ff;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #6c45d9;
+            text-align: center;
+        }
+
+        .order {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 650px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        a {
+            color: #6c45d9;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Order History</h1>
+
+    {% for order in orders %}
+        <div class="order">
+            <h3>Order #{{ order.id }}</h3>
+
+            <p><b>Date:</b> {{ order.created_at }}</p>
+            <p><b>Total Amount:</b> ₹{{ order.total_amount }}</p>
+
+            <h4>Products:</h4>
+
+            {% for item in order.orderitem_set.all %}
+                <p>
+                    {{ item.product.name }} -
+                    Quantity: {{ item.quantity }}
+                </p>
+            {% endfor %}
+        </div>
+    {% empty %}
+        <p style="text-align:center;">
+            You have not placed any orders yet.
+        </p>
+    {% endfor %}
+
+    <p style="text-align:center;">
+        <a href="/">Continue Shopping</a>
+    </p>
+
+</body>
+</html>

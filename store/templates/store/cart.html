@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f7f7fb;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #6c45d9;
+            text-align: center;
+        }
+
+        .cart-box {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            border-radius: 10px;
+        }
+
+        .cart-item {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button {
+            background: #6c45d9;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .remove {
+            background: #e74c3c;
+        }
+
+        a {
+            color: #6c45d9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Shopping Cart</h1>
+
+    <div class="cart-box">
+
+        <div id="cart-items"></div>
+
+        <h3 id="total">Total: ₹0.00</h3>
+
+        <button onclick="clearCart()">Clear Cart</button>
+
+        <br><br>
+
+        <a href="/checkout/">Proceed to Checkout</a>
+
+        <br><br>
+
+        <a href="/">Continue Shopping</a>
+
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        cart.forEach(function(product) {
+            product.quantity = Number(product.quantity) || 1;
+        });
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        function displayCart() {
+
+            let cartItems = document.getElementById("cart-items");
+            let total = 0;
+
+            cartItems.innerHTML = "";
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = "<p>Your cart is empty!</p>";
+                document.getElementById("total").innerText =
+                    "Total: ₹0.00";
+                return;
+            }
+
+            cart.forEach(function(product, index) {
+
+                let price = Number(product.price) || 0;
+                let quantity = Number(product.quantity) || 1;
+
+                total += price * quantity;
+
+                let item = document.createElement("div");
+                item.className = "cart-item";
+
+                let details = document.createElement("span");
+                details.textContent =
+                    product.name + " - ₹" + price.toFixed(2) +
+                    " × " + quantity;
+
+                let removeButton = document.createElement("button");
+                removeButton.textContent = "Remove";
+                removeButton.className = "remove";
+
+                removeButton.onclick = function() {
+                    removeItem(index);
+                };
+
+                item.appendChild(details);
+                item.appendChild(removeButton);
+                cartItems.appendChild(item);
+            });
+
+            document.getElementById("total").innerText =
+                "Total: ₹" + total.toFixed(2);
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            displayCart();
+        }
+
+        function clearCart() {
+            cart = [];
+
+            localStorage.removeItem("cart");
+
+            displayCart();
+        }
+
+        displayCart();
+    </script>
+
+</body>
+</html>

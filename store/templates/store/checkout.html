@@ -1,0 +1,86 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - ShopEase</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f7f7fb;
+            padding: 30px;
+        }
+
+        .checkout-box {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #6c45d9;
+            text-align: center;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #6c45d9;
+            color: white;
+            padding: 12px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="checkout-box">
+        <h1>Checkout</h1>
+
+        <form method="POST" id="checkout-form">
+            {% csrf_token %}
+
+            <input type="text" name="name"
+                   placeholder="Your Name" required>
+
+            <input type="email" name="email"
+                   placeholder="Email Address" required>
+
+            <input type="text" name="phone"
+                   placeholder="Phone Number" required>
+
+            <textarea name="address"
+                      placeholder="Delivery Address"
+                      required></textarea>
+
+            <input type="hidden" name="cart" id="cart-data">
+
+            <button type="submit">Place Order</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("checkout-form").addEventListener("submit", function(event) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            if (cart.length === 0) {
+                event.preventDefault();
+                alert("Your cart is empty!");
+                return;
+            }
+
+            document.getElementById("cart-data").value =
+                JSON.stringify(cart);
+        });
+    </script>
+</body>
+</html>

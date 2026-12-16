@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Successful - ShopEase</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f7f7fb;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .success-box {
+            background: white;
+            padding: 40px;
+            max-width: 450px;
+            margin: auto;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #28a745;
+        }
+
+        a {
+            display: inline-block;
+            background: #6c45d9;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-box">
+        <h1>✓ Order Successful!</h1>
+        <h2>Thank You for Shopping!</h2>
+        <p>Your order has been placed successfully.</p>
+        <p>We appreciate your purchase at ShopEase.</p>
+
+        <a href="/">Continue Shopping</a>
+    </div>
+    <script>
+    localStorage.removeItem("cart");
+</script>
+</body>
+</html>
